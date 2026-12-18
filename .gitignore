@@ -1,0 +1,19 @@
+/target/
+
+/.giro/
+
+/web/dist/
+/web/src/generated.json
+/web/node_modules/
+
+# Local credentials and editor/agent state
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.sqlite3*
+__pycache__/
+.omx/
+.claude/
+.code-review-graph/

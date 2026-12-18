@@ -1,0 +1,33 @@
+[package]
+name = "giro-sim"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+giro-core = { path = "../giro-core" }
+clap = { version = "4", features = ["derive"] }
+csv = "1"
+plotters = { version = "0.3", default-features = false, features = ["svg_backend", "line_series"] }
+rand = "0.9"
+rand_chacha = "0.9"
+rand_distr = "0.5"
+serde = { version = "1", features = ["derive"] }
+toml = "1"
+axum = { workspace = true, optional = true }
+giro-wire = { workspace = true, optional = true }
+tokio = { workspace = true, optional = true }
+serde_json = { workspace = true, optional = true }
+rusqlite = { workspace = true, optional = true }
+rumqttc = { workspace = true, optional = true }
+
+[features]
+live = ["dep:axum", "dep:giro-wire", "dep:tokio", "dep:serde_json", "dep:rusqlite", "dep:rumqttc"]
+
+[[bin]]
+name = "giro-live"
+path = "src/bin/giro-live.rs"
+required-features = ["live"]

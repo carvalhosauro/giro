@@ -1,0 +1,17 @@
+name = "08-falha-radar"
+duration_s = 3120
+
+# Repeat scenario 01 twice, first without radar and then with a frozen reading.
+
+truth = [
+    { at_s = 0.0, pose = "empty" },
+    { at_s = 60.0, pose = "lying_center" },
+    { at_s = 1260.0, pose = "empty" },
+    { at_s = 1620.0, pose = "lying_center" },
+    { at_s = 2820.0, pose = "empty" },
+]
+
+faults = [
+    { from_s = 0.0, to_s = 1560.0, target = "radar", kind = "missing" },
+    { from_s = 1560.0, target = "radar", kind = "stuck" },
+]

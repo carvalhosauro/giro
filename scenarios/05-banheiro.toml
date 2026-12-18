@@ -1,0 +1,8 @@
+name = "05-banheiro"
+duration_s = 1500
+
+truth = [
+    { at_s = 0.0, pose = "lying_center" },
+    { at_s = 600.0, pose = "empty" },
+    { at_s = 900.0, pose = "lying_center" },
+]

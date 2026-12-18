@@ -1,0 +1,14 @@
+name = "02-reposicionamento"
+duration_s = 1200
+
+truth = [
+    { at_s = 0.0, pose = "lying_center" },
+    { at_s = 120.0, pose = "repositioning" },
+    { at_s = 180.0, pose = "lying_center" },
+    { at_s = 420.0, pose = "repositioning" },
+    { at_s = 480.0, pose = "lying_center" },
+    { at_s = 720.0, pose = "repositioning" },
+    { at_s = 780.0, pose = "lying_center" },
+    { at_s = 1020.0, pose = "repositioning" },
+    { at_s = 1080.0, pose = "lying_center" },
+]

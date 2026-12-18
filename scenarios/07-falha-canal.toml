@@ -1,0 +1,12 @@
+name = "07-falha-canal"
+duration_s = 1800
+
+truth = [
+    { at_s = 0.0, pose = "lying_center" },
+]
+
+faults = [
+    { from_s = 300.0, to_s = 900.0, target = "a", kind = "stuck" },
+    { from_s = 900.0, to_s = 1500.0, target = "b", kind = "zero" },
+    { from_s = 1200.0, to_s = 1500.0, target = "c", kind = "noise" },
+]

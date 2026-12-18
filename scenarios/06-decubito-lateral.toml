@@ -1,0 +1,6 @@
+name = "06-decubito-lateral"
+duration_s = 1800
+
+truth = [
+    { at_s = 0.0, pose = "lying_right" },
+]

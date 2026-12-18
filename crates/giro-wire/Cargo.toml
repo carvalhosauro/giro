@@ -1,0 +1,13 @@
+[package]
+name = "giro-wire"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+axum.workspace = true
+rumqttc.workspace = true
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }

@@ -1,0 +1,23 @@
+{
+	admin off
+	skip_install_trust
+}
+
+http://{$GIRO_DOMAIN} {
+	redir https://{$GIRO_DOMAIN}:{$GIRO_HTTPS_PORT}{uri} 308
+}
+
+https://{$GIRO_DOMAIN} {
+	encode zstd gzip
+	header {
+		X-Content-Type-Options nosniff
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		-Server
+	}
+
+	# The public endpoint only accepts browser sessions. Bearer credentials
+	# for the local automation scripts remain on the loopback API.
+	reverse_proxy giro-server:8080 {
+		header_up -Authorization
+	}
+}

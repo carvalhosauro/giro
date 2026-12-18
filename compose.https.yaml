@@ -1,0 +1,19 @@
+# Overlay for an HTTPS rehearsal on loopback or a host with a public domain.
+services:
+  proxy:
+    image: caddy:2.11.9-alpine
+    restart: unless-stopped
+    depends_on: [giro-server]
+    environment:
+      GIRO_DOMAIN: ${GIRO_DOMAIN:-localhost}
+      GIRO_HTTPS_PORT: ${GIRO_HTTPS_PORT:-19443}
+    ports:
+      - "${GIRO_BIND_IP:-127.0.0.1}:${GIRO_REDIRECT_PORT:-19080}:80"
+      - "${GIRO_BIND_IP:-127.0.0.1}:${GIRO_HTTPS_PORT:-19443}:443"
+    volumes:
+      - ./infra/Caddyfile:/etc/caddy/Caddyfile:ro,Z
+      - caddy-data:/data
+      - caddy-config:/config
+volumes:
+  caddy-data:
+  caddy-config:

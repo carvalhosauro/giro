@@ -1,0 +1,313 @@
+.ev {
+  container-type: inline-size;
+  color: #17243d;
+  font-variant-numeric: tabular-nums;
+}
+.ev h1,
+.ev h2,
+.ev h3,
+.ev p {
+  margin: 0;
+}
+.ev h2 {
+  font-size: 17px;
+  letter-spacing: -0.025em;
+  line-height: 1.4;
+}
+.ev h3 {
+  font-size: 16px;
+}
+.ev p,
+.ev-title span,
+.ev th {
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.ev .page-head {
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.ev .page-head p {
+  margin-top: 5px;
+}
+.ev-filter {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+.ev-filter select {
+  max-width: 100%;
+  min-width: 0;
+  padding: 9px 32px 9px 12px;
+  border-radius: 9px;
+  background-color: white;
+  border: 1px solid #d0d9e7;
+  color: inherit;
+  font: inherit;
+}
+.ev .panel {
+  min-width: 0;
+  background: white;
+  border: 1px solid #e1e6ef;
+  border-radius: 14px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.ev-top,
+.ev-plots {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(380px, 1fr);
+  gap: 16px;
+}
+.ev-title,
+.ev-subhead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.ev-subhead {
+  margin: 22px 0 12px;
+  justify-content: flex-start;
+  gap: 4px 14px;
+}
+.ev-title strong {
+  font-weight: 600;
+  color: #17243d;
+}
+.ev .panel b {
+  color: #245eea;
+  background: #eef4ff;
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 12px;
+}
+.ev .panel p {
+  margin-top: auto;
+  font-size: 12px;
+}
+.ev-scroll {
+  overflow-x: auto;
+  margin: 0 -8px;
+}
+.ev table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: right;
+  font-size: 13px;
+}
+.ev th {
+  font-weight: 500;
+  font-size: 12px;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.ev td,
+.ev th {
+  padding: 8px;
+  border: 0;
+  text-align: inherit;
+}
+.ev th:first-child {
+  text-align: left;
+}
+.ev-comparison td,
+.ev-comparison th {
+  white-space: nowrap;
+}
+.ev-comparison tr {
+  position: relative;
+}
+.ev-comparison tbody tr {
+  border-top: 1px solid #eef1f6;
+}
+.ev-comparison tbody tr:hover {
+  background: #f5f7fb;
+}
+.ev-comparison tbody tr.ev-current {
+  background: #eef4ff;
+  font-weight: 600;
+}
+.ev-comparison button {
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: #17243d;
+  background: none;
+  border: none;
+  padding: 2px 0;
+  cursor: pointer;
+}
+.ev-comparison button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.ev-comparison button:focus-visible,
+.ev-filter select:focus-visible {
+  outline: 2px solid #245eea;
+  outline-offset: 2px;
+}
+.ev-comparison small {
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 400;
+  padding-left: 10px;
+}
+.ev i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 7px;
+}
+.ev-bar {
+  display: inline-block;
+  vertical-align: middle;
+  width: 64px;
+  height: 5px;
+  overflow: hidden;
+  background: #edf0f5;
+  border-radius: 4px;
+  margin-right: 10px;
+}
+.ev-bar span {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+}
+.ev-matrix table {
+  flex: 1;
+  text-align: center;
+  border-collapse: separate;
+  border-spacing: 5px;
+}
+.ev-matrix th,
+.ev-matrix td {
+  padding: 5px;
+}
+.ev-matrix th:first-child {
+  padding-left: 0;
+}
+.ev-matrix td {
+  width: 41%;
+  border-radius: 8px;
+  font-size: 11px;
+}
+.ev-matrix strong {
+  display: block;
+  margin-bottom: 3px;
+  font-size: clamp(16px, 1.5vw, 22px);
+  letter-spacing: -0.03em;
+}
+.ev-hit {
+  color: #125d53;
+  background: #e9f7f3;
+}
+.ev-error {
+  color: #a14939;
+  background: #fff3ef;
+}
+.ev-plots {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.ev-chart svg {
+  width: 100%;
+  height: auto;
+}
+.ev-chart line {
+  stroke: #e1e6ef;
+}
+.ev-chart text {
+  fill: #64748b;
+  font-family: inherit;
+  font-size: 12px;
+}
+.ev-chart .ev-empty {
+  display: grid;
+  place-items: center;
+  min-height: 140px;
+  flex: 1;
+}
+.ev-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  font-size: 12px;
+}
+.ev-chart p:last-child {
+  padding-top: 12px;
+  border-top: 1px solid #eef1f6;
+}
+.ev-chart b {
+  margin-right: 6px;
+}
+.ev .ev-note {
+  font-size: 12px;
+  margin-top: 14px;
+}
+
+@container (max-width: 1100px) {
+  .ev-bar {
+    display: none;
+  }
+}
+@container (max-width: 980px) {
+  .ev-comparison small {
+    display: none;
+  }
+}
+@container (max-width: 835px) {
+  .ev-top {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ev-matrix td {
+    height: 70px;
+  }
+}
+@container (max-width: 735px) {
+  .ev-plots {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ev .panel {
+    padding: 14px;
+    gap: 12px;
+  }
+  .ev .ev-scroll {
+    margin: 0 -6px;
+  }
+}
+@container (max-width: 495px) {
+  .ev td,
+  .ev th {
+    font-size: 11px;
+    padding: 8px 4px;
+  }
+  .ev-matrix table {
+    border-spacing: 3px;
+  }
+  .ev-matrix strong {
+    font-size: 14px;
+  }
+  .ev-comparison button {
+    font-size: 11px;
+  }
+  .ev-chart text {
+    font-size: 15px;
+  }
+  .ev-filter select {
+    flex: 1;
+  }
+  .ev .page-head .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}

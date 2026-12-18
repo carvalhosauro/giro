@@ -1,0 +1,103 @@
+<svg width="840" height="567" viewBox="0 0 840 567" xmlns="http://www.w3.org/2000/svg">
+<rect x="0" y="0" width="840" height="567" opacity="1" fill="#FFFFFF" stroke="none"/>
+<text x="30" y="36" dy="0.5ex" text-anchor="start" font-family="sans-serif" font-size="23.387096774193548" opacity="1" fill="#192D41">
+Acurácia da v2 por tempo de confirmação
+</text>
+<text x="30" y="72" dy="0.5ex" text-anchor="start" font-family="sans-serif" font-size="14.516129032258064" opacity="1" fill="#435769">
+Tons mais escuros indicam maior acurácia dentro da grade avaliada.
+</text>
+<text x="166" y="118" dy="0.5ex" text-anchor="start" font-family="sans-serif" font-size="16.129032258064516" opacity="1" fill="#192D41">
+Entrada (T_on)
+</text>
+<text x="30" y="160" dy="0.5ex" text-anchor="start" font-family="sans-serif" font-size="14.516129032258064" opacity="1" fill="#192D41">
+Saída (T_off)
+</text>
+<text x="242" y="160" dy="0.5ex" text-anchor="middle" font-family="sans-serif" font-size="15.32258064516129" opacity="1" fill="#435769">
+1 s
+</text>
+<text x="132" y="229" dy="0.5ex" text-anchor="end" font-family="sans-serif" font-size="15.32258064516129" opacity="1" fill="#435769">
+10 s
+</text>
+<rect x="164" y="187" width="156" height="84" opacity="1" fill="#14535C" stroke="none"/>
+<text x="242" y="229" dy="0.5ex" text-anchor="middle" font-family="sans-serif" font-size="18.548387096774192" opacity="1" fill="#FFFFFF">
+99,83%
+</text>
+<text x="402" y="160" dy="0.5ex" text-anchor="middle" font-family="sans-serif" font-size="15.32258064516129" opacity="1" fill="#435769">
+3 s
+</text>
+<rect x="324" y="187" width="156" height="84" opacity="1" fill="#18626C" stroke="none"/>
+<text x="402" y="229" dy="0.5ex" text-anchor="middle" font-family="sans-serif" font-size="18.548387096774192" opacity="1" fill="#FFFFFF">
+99,78%
+</text>
+<text x="562" y="160" dy="0.5ex" text-anchor="middle" font-family="sans-serif" font-size="15.32258064516129" opacity="1" fill="#435769">
+5 s
+</text>
+<rect x="484" y="187" width="156" height="84" opacity="1" fill="#1B707C" stroke="none"/>
+<text x="562" y="229" dy="0.5ex" text-anchor="middle" font-family="sans-serif" font-size="18.548387096774192" opacity="1" fill="#FFFFFF">
+99,73%
+</text>
+<text x="722" y="160" dy="0.5ex" text-anchor="middle" font-family="sans-serif" font-size="15.32258064516129" opacity="1" fill="#435769">
+10 s
+</text>
+<rect x="644" y="187" width="156" height="84" opacity="1" fill="#2496A6" stroke="none"/>
+<text x="722" y="229" dy="0.5ex" text-anchor="middle" font-family="sans-serif" font-size="18.548387096774192" opacity="1" fill="#FFFFFF">
+99,60%
+</text>
+<text x="132" y="317" dy="0.5ex" text-anchor="end" font-family="sans-serif" font-size="15.32258064516129" opacity="1" fill="#435769">
+20 s
+</text>
+<rect x="164" y="275" width="156" height="84" opacity="1" fill="#1E7C89" stroke="none"/>
+<text x="242" y="317" dy="0.5ex" text-anchor="middle" font-family="sans-serif" font-size="18.548387096774192" opacity="1" fill="#FFFFFF">
+99,69%
+</text>
+<rect x="324" y="275" width="156" height="84" opacity="1" fill="#228B99" stroke="none"/>
+<text x="402" y="317" dy="0.5ex" text-anchor="middle" font-family="sans-serif" font-size="18.548387096774192" opacity="1" fill="#FFFFFF">
+99,64%
+</text>
+<rect x="484" y="275" width="156" height="84" opacity="1" fill="#2599A9" stroke="none"/>
+<text x="562" y="317" dy="0.5ex" text-anchor="middle" font-family="sans-serif" font-size="18.548387096774192" opacity="1" fill="#FFFFFF">
+99,59%
+</text>
+<rect x="644" y="275" width="156" height="84" opacity="1" fill="#2FBED1" stroke="none"/>
+<text x="722" y="317" dy="0.5ex" text-anchor="middle" font-family="sans-serif" font-size="18.548387096774192" opacity="1" fill="#192D41">
+99,46%
+</text>
+<text x="132" y="405" dy="0.5ex" text-anchor="end" font-family="sans-serif" font-size="15.32258064516129" opacity="1" fill="#435769">
+30 s
+</text>
+<rect x="164" y="363" width="156" height="84" opacity="1" fill="#29A8B9" stroke="none"/>
+<text x="242" y="405" dy="0.5ex" text-anchor="middle" font-family="sans-serif" font-size="18.548387096774192" opacity="1" fill="#192D41">
+99,54%
+</text>
+<rect x="324" y="363" width="156" height="84" opacity="1" fill="#2CB6C9" stroke="none"/>
+<text x="402" y="405" dy="0.5ex" text-anchor="middle" font-family="sans-serif" font-size="18.548387096774192" opacity="1" fill="#192D41">
+99,49%
+</text>
+<rect x="484" y="363" width="156" height="84" opacity="1" fill="#36C0D3" stroke="none"/>
+<text x="562" y="405" dy="0.5ex" text-anchor="middle" font-family="sans-serif" font-size="18.548387096774192" opacity="1" fill="#192D41">
+99,44%
+</text>
+<rect x="644" y="363" width="156" height="84" opacity="1" fill="#5CCCDB" stroke="none"/>
+<text x="722" y="405" dy="0.5ex" text-anchor="middle" font-family="sans-serif" font-size="18.548387096774192" opacity="1" fill="#192D41">
+99,32%
+</text>
+<text x="132" y="493" dy="0.5ex" text-anchor="end" font-family="sans-serif" font-size="15.32258064516129" opacity="1" fill="#435769">
+60 s
+</text>
+<rect x="164" y="451" width="156" height="84" opacity="1" fill="#9FE1EA" stroke="none"/>
+<text x="242" y="493" dy="0.5ex" text-anchor="middle" font-family="sans-serif" font-size="18.548387096774192" opacity="1" fill="#192D41">
+99,11%
+</text>
+<rect x="324" y="451" width="156" height="84" opacity="1" fill="#AFE6EE" stroke="none"/>
+<text x="402" y="493" dy="0.5ex" text-anchor="middle" font-family="sans-serif" font-size="18.548387096774192" opacity="1" fill="#192D41">
+99,06%
+</text>
+<rect x="484" y="451" width="156" height="84" opacity="1" fill="#BFEBF1" stroke="none"/>
+<text x="562" y="493" dy="0.5ex" text-anchor="middle" font-family="sans-serif" font-size="18.548387096774192" opacity="1" fill="#192D41">
+99,01%
+</text>
+<rect x="644" y="451" width="156" height="84" opacity="1" fill="#E6F7F9" stroke="none"/>
+<text x="722" y="493" dy="0.5ex" text-anchor="middle" font-family="sans-serif" font-size="18.548387096774192" opacity="1" fill="#192D41">
+98,89%
+</text>
+</svg>

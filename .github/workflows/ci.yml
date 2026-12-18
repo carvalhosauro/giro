@@ -1,0 +1,78 @@
+name: Giro
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reproducibility:
+    name: Núcleo, painel e reprodução dos resultados
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      RUSTUP_TOOLCHAIN: '1.100.1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: '1.4.5'
+      - name: Compilar e testar o painel
+        working-directory: web
+        run: |
+          bun run build
+          bun test ./tests
+          bunx --bun --package typescript@7.1.2 tsc -p . --noUnusedLocals --noUnusedParameters
+      - name: Preparar o Rust e o alvo RISC-V
+        run: rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal --component clippy,rustfmt --target riscv32imc-unknown-none-elf
+      - name: Verificar código e testes
+        run: |
+          cargo fmt --all -- --check
+          cargo clippy --locked --workspace --all-features --all-targets -- -D warnings
+          cargo test --locked --workspace --all-features
+          cargo build --locked -p giro-core --target riscv32imc-unknown-none-elf
+          shellcheck scripts/*.sh
+      - name: Reproduzir os resultados e verificar métricas
+        run: |
+          cargo run --release --locked -p giro-sim --bin giro-eval -- run --out "$RUNNER_TEMP/reproduction"
+          diff -qr results "$RUNNER_TEMP/reproduction"
+          python3 scripts/check-results.py --self-test "$RUNNER_TEMP/reproduction"
+          cat "$RUNNER_TEMP/reproduction/summary.md" >> "$GITHUB_STEP_SUMMARY"
+
+  integration:
+    name: MQTT, HTTPS e fluxos no Chromium
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      GIRO_CLEANING_MS: '1000'
+      COMPOSE_PROJECT_NAME: giroci
+      COMPOSE_FILE: compose.yaml:compose.https.yaml
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Preparar navegador
+        run: |
+          npm install --prefix "$RUNNER_TEMP/browser" --no-audit --no-fund playwright@1.66.0
+          "$RUNNER_TEMP/browser/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Iniciar demonstração isolada
+        run: |
+          ./scripts/bootstrap.sh
+          docker compose config --quiet
+          docker compose up -d --build
+          curl --retry 20 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:18080/health
+      - name: Verificar certificados, permissões e WebSocket
+        run: |
+          ./scripts/check-mqtt.sh
+          ./scripts/check-https.sh
+      - name: Exercitar reconexões, reinícios e higienização
+        run: python3 scripts/smoke.py --restart
+      - name: Testar o painel no navegador
+        run: NODE_PATH="$RUNNER_TEMP/browser/node_modules" node scripts/check-panel.cjs
+      - name: Encerrar serviços e remover apenas os volumes da CI
+        if: always()
+        run: docker compose down --volumes

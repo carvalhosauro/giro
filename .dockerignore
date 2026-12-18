@@ -1,0 +1,21 @@
+# Explicit build inputs only. Never copy demo credentials.
+**
+!Cargo.toml
+!Cargo.lock
+!crates/
+!crates/*/
+!crates/*/Cargo.toml
+!crates/*/src/
+!crates/*/src/**/*.rs
+!crates/*/build.rs
+!web/
+!web/*.ts
+!web/package.json
+!web/index.html
+!web/fonts/
+!web/fonts/*
+!web/src/
+!web/src/*.ts
+!web/src/*.css
+!results/
+!results/*.csv

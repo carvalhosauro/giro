@@ -1,0 +1,15 @@
+name = "04-enfermeiro-apoiado"
+duration_s = 720
+
+truth = [
+    { at_s = 0.0, pose = "empty" },
+    { at_s = 420.0, pose = "lying_center" },
+]
+
+nurse = [
+    { from_s = 60.0, to_s = 120.0 },
+    { from_s = 180.0, to_s = 240.0 },
+    { from_s = 300.0, to_s = 360.0 },
+    { from_s = 480.0, to_s = 540.0 },
+    { from_s = 600.0, to_s = 660.0 },
+]

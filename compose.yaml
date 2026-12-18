@@ -1,0 +1,53 @@
+x-application-env: &application-env
+  GIRO_CERTS: /certs
+  GIRO_DATA: /data
+  GIRO_BEDS: "10"
+  GIRO_BIND: 0.0.0.0
+
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2
+    user: "1883:1883"
+    restart: unless-stopped
+    volumes:
+      - ./infra/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro,Z
+      - ./.giro/broker:/certs:ro,Z
+      - mqtt-data:/mosquitto/data
+
+  giro-sim:
+    build:
+      context: .
+      target: simulator
+    restart: unless-stopped
+    depends_on: [mosquitto]
+    env_file: .giro/sim.env
+    environment:
+      <<: *application-env
+      GIRO_BROKER: mosquitto:8883
+    volumes:
+      - ./.giro/sim:/certs:ro,Z
+      - sim-data:/data
+
+  giro-server:
+    build:
+      context: .
+      target: server
+    restart: unless-stopped
+    depends_on: [giro-sim]
+    env_file: .giro/demo.env
+    environment:
+      <<: *application-env
+      GIRO_PROXY_HOST: giro-sim
+      GIRO_CONTROL_URL: http://giro-sim:8090
+      GIRO_ALLOW_RESTART: "1"
+      GIRO_CLEANING_MS: "${GIRO_CLEANING_MS:-1200000}"
+    ports:
+      - "127.0.0.1:${GIRO_PORT:-18080}:8080"
+    volumes:
+      - ./.giro/server:/certs:ro,Z
+      - server-data:/data
+
+volumes:
+  mqtt-data:
+  sim-data:
+  server-data:

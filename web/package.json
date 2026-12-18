@@ -1,0 +1,5 @@
+{
+  "name": "giro-panel",
+  "private": true,
+  "scripts": { "build": "bun metrics.ts && bun build.ts" }
+}

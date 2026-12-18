@@ -1,0 +1,8 @@
+name = "03-sentar-borda"
+duration_s = 780
+
+truth = [
+    { at_s = 0.0, pose = "lying_center" },
+    { at_s = 300.0, pose = "sitting_edge" },
+    { at_s = 480.0, pose = "lying_center" },
+]
