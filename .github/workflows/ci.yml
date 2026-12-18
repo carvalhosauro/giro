@@ -64,7 +64,7 @@ jobs:
           ./scripts/bootstrap.sh
           docker compose config --quiet
           docker compose up -d --build
-          curl --retry 20 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:18080/health
+          curl --retry 20 --retry-all-errors --retry-delay 1 -fsS http://127.0.0.1:18080/health
       - name: Verificar certificados, permissões e WebSocket
         run: |
           ./scripts/check-mqtt.sh
