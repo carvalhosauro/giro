@@ -47,15 +47,15 @@ async function checkPanel(page) {
     await click('[data-do=reset]')
     await confirm()
     await click('nav [href="#mapa"]')
-    // Don't accept the last WebSocket frame from before the reset. The nodes
-    // need a few seconds to confirm vacancy again after they restart.
+    // The API can recover before the WebSocket updates the map.
     await page.waitForFunction(async () => {
       const beds = await (await fetch('/api/beds', { cache: 'no-store' })).json()
-      return beds.length === 10 && beds.every(bed => bed.online && bed.observation === 'Vacant')
-    }, undefined, { polling: 500 })
+      return beds.length === 10 &&
+        beds.every(bed => bed.online && bed.observation === 'Vacant' && bed.state === 'Available') &&
+        document.querySelectorAll('#beds .state.Available').length === 10
+    }, undefined, { polling: 500, timeout: 30_000 })
     await text('#summary', '10 conectados')
     await text('[data-filter=alerts] span', /^0$/)
-    assert.equal(await el('#beds .state.Available').count(), 10)
   }
   const layout = async () => {
     for (const width of [320, 390, 768, 1366]) {
